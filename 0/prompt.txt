@@ -1,0 +1,5 @@
+Please run this command and see if the session can identify it.  '`entire session current`'
+
+---
+
+Can you run `entire session info 01a220e8-e21b-7f30-8009-b5dc4c7422eb` and show me what Entire has recorded for this chat?
