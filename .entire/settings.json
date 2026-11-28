@@ -5,5 +5,26 @@
     "primary": {
       "type": "git-refs"
     }
+  },
+  "review_profiles": {
+    "security": {
+      "task": "Review this change for security vulnerabilities: authentication and authorization bugs, injection risks, secrets exposure, unsafe dependency or deserialization behavior, privilege-boundary mistakes, insecure defaults, and data leakage. Return only exploitable or clearly risky defects with concrete evidence and an exact code pointer. No praise, summaries, speculation, or hardening wishlists.",
+      "agents": {
+        "claude-code": {
+          "agent": "claude-code",
+          "skills": [
+            "/security-review"
+          ]
+        },
+        "codex": {
+          "agent": "codex",
+          "prompt": "Review the change according to the profile task. Focus specifically on security issues."
+        }
+      },
+      "judge": {
+        "agent": "claude-code"
+      },
+      "output": "local"
+    }
   }
 }
