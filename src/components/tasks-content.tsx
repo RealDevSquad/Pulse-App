@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import { TaskAssigneeAuditWarning } from '@/components/task-assignee-audit-warning';
 import { TasksFilterBar } from '@/components/tasks-filter-bar';
 import { TasksTabs } from '@/components/tasks-tabs';
 import { TasksTable, TasksTableSkeleton } from '@/components/tasks-table';
@@ -44,6 +45,8 @@ export function TasksContent({
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      <TaskAssigneeAuditWarning />
+
       {/* Tabs and Filter Bar in same row */}
       <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
         <TasksTabs activeTab={activeTab} onLoadingChange={handleLoadingChange} />
