@@ -1,0 +1,1 @@
+We recently made changes in AGENT.md. Can you process them and see if there's something additional we should add and commit it, please?
