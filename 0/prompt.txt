@@ -1,0 +1,19 @@
+Create a worktree, and on the tasks page, put up a warning message that tells us that a task assignee change or unassignment is not properly tracked in audit today. It is tracked in this ticket.&#x20;
+
+[https://github.com/RealDevSquad/Pulse-App/issues/20](https://github.com/RealDevSquad/Pulse-App/issues/20)
+
+---
+
+His view issue: a clickable link
+
+---
+
+Maybe add the repo name #20 because the view issue doesn't tell me what repo it belongs to.
+
+---
+
+You can drop RealDevSquad because we know that we are in the official repos.
+
+---
+
+Please commit and raise a PR for it.
