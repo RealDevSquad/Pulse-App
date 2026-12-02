@@ -1,9 +1,15 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { getMemberSession } from '@/lib/users';
 
 const RDS_API_BASE = 'https://api.realdevsquad.com';
 
 export async function GET() {
+  const session = await getMemberSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const cookieStore = await cookies();
   const cookieName = process.env.JWT_AUTH_COOKIE_NAME || 'rds-session';
   const sessionCookie = cookieStore.get(cookieName)?.value;

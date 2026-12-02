@@ -830,7 +830,7 @@ export default async function MemberPage({ params }: PageProps) {
                     <span>{user.linkedin_id}</span>
                   </a>
                 )}
-                {user.website && (
+                {user.website && /^https?:\/\//i.test(user.website) && (
                   <a
                     href={user.website}
                     target="_blank"

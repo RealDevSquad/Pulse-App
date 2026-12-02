@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase-admin';
+import { getMemberSession } from '@/lib/users';
 
 interface UserInfo {
   id: string;
@@ -27,6 +28,11 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getMemberSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const { id: taskId } = await params;
   const { searchParams } = new URL(request.url);
   const currentAssignee = searchParams.get('assignee');

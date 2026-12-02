@@ -32,19 +32,19 @@ export async function GET(
 
     const userData = userDoc.data();
 
-    // Return consistent response format for both root and admin users.
-    // Root users get full data (including sensitive fields like email, phone, tokens)
-    // because they need it for administrative operations and debugging.
-    // Admin users only get display fields needed for UI components (autocomplete, avatars).
-    const user = isRoot
-      ? { id: userDoc.id, ...userData }
-      : {
-          id: userDoc.id,
-          username: userData?.username,
-          first_name: userData?.first_name,
-          last_name: userData?.last_name,
-          picture: userData?.picture,
-        };
+    // Never return the raw document: it holds secrets (chaincode, tokens).
+    // Admins get display fields; root also gets contact and profile fields.
+    const displayFields = ['username', 'first_name', 'last_name', 'picture'] as const;
+    const rootFields = [
+      ...displayFields, 'email', 'phone', 'status', 'designation', 'company', 'company_name',
+      'yoe', 'website', 'github_id', 'twitter_id', 'linkedin_id', 'instagram_id', 'discordId',
+      'roles', 'created_at', 'updated_at',
+    ] as const;
+    const fields: readonly string[] = isRoot ? rootFields : displayFields;
+    const user: Record<string, unknown> = { id: userDoc.id };
+    for (const field of fields) {
+      if (userData?.[field] !== undefined) user[field] = userData[field];
+    }
 
     return NextResponse.json({ user });
   } catch (error) {

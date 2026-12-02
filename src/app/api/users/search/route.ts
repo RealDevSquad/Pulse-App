@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSearchSuggestions } from '@/lib/users-cache';
+import { getMemberSession } from '@/lib/users';
 
 export async function GET(request: NextRequest) {
+  const session = await getMemberSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const searchParams = request.nextUrl.searchParams;
   const query = searchParams.get('q') || '';
 
