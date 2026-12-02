@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { isRootUser } from '@/lib/users';
+import { getMemberSession, isRootUser } from '@/lib/users';
 import { db } from '@/lib/firebase-admin';
 import { TARGET_TYPES } from '@/lib/pulse-event-types';
 
@@ -26,8 +26,9 @@ interface HideEventDoc {
  */
 export async function GET(request: Request) {
   try {
-    const session = await getSession();
-    if (!session?.userId || !(await isRootUser(session.userId))) {
+    // Every member's Availability view filters by this list; only POST is root-only.
+    const session = await getMemberSession();
+    if (!session) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
