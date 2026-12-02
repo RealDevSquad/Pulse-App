@@ -2,6 +2,7 @@ import { unstable_cache } from 'next/cache';
 import { db } from './firebase-admin';
 import { CACHE_REVALIDATE_SECONDS } from './cache-constants';
 import type { User } from '@/types';
+import { getSession, type JWTPayload } from './auth';
 
 export type UserSortField = 'username' | 'first_name' | 'github_id' | 'created_at' | 'status';
 export type SortOrder = 'asc' | 'desc';
@@ -146,6 +147,17 @@ export async function checkDashboardAccess(userId: string | undefined): Promise<
   ]);
 
   return { allowed: true, isRoot, isAdmin };
+}
+
+/**
+ * Session of an active (non-archived) RDS member, or null.
+ * API routes must call this: the proxy only checks that the JWT is valid,
+ * and any GitHub user who signs in to RDS gets a valid JWT.
+ */
+export async function getMemberSession(): Promise<JWTPayload | null> {
+  const session = await getSession();
+  if (!session?.userId) return null;
+  return (await isActiveRDSMember(session.userId)) ? session : null;
 }
 
 /**

@@ -15,7 +15,7 @@ export async function PATCH(
   try {
     // Check authentication - only root users can write
     const session = await getSession();
-    if (!session?.userId || !isRootUser(session.userId)) {
+    if (!session?.userId || !(await isRootUser(session.userId))) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -49,7 +49,7 @@ export async function PATCH(
     }
 
     // Call RDS API to update task
-    const response = await fetch(`${RDS_API_BASE}/tasks/${id}`, {
+    const response = await fetch(`${RDS_API_BASE}/tasks/${encodeURIComponent(id)}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

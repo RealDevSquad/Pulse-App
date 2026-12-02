@@ -67,6 +67,22 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // CSRF: the session cookie is shared across *.realdevsquad.com, so reject
+  // state-changing API calls sent from any other origin.
+  if (pathname.startsWith('/api/') && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
+    const origin = request.headers.get('origin');
+    const host = request.headers.get('host');
+    let sameOrigin = false;
+    try {
+      sameOrigin = !!origin && !!host && new URL(origin).host === host;
+    } catch {
+      sameOrigin = false;
+    }
+    if (!sameOrigin) {
+      return NextResponse.json({ error: 'Cross-origin request blocked', code: 'BAD_ORIGIN' }, { status: 403 });
+    }
+  }
+
   // Check for token in cookie or Authorization header
   const cookieName = process.env.JWT_AUTH_COOKIE_NAME || 'rds-session';
   const cookieToken = request.cookies.get(cookieName)?.value;
